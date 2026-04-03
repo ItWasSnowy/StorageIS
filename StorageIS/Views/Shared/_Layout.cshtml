@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - StorageIS</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/StorageIS.styles.css" asp-append-version="true" />
+</head>
+<body class="app-body">
+<header class="app-header border-bottom">
+    <nav class="navbar navbar-expand-lg navbar-dark app-navbar">
+        <div class="container-xxl">
+            <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                <span class="app-mark">SI</span>
+                <span class="fw-semibold">StorageIS</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#appNavbar" aria-controls="appNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="appNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index">Главная</a>
+                    </li>
+                    @if (User?.Identity?.IsAuthenticated == true && (User.IsInRole("Admin") || User.IsInRole("Employee")))
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Документы</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Documents" asp-action="Receipt">Приход</a></li>
+                                <li><a class="dropdown-item" asp-controller="Documents" asp-action="Issue">Расход</a></li>
+                            </ul>
+                        </li>
+                    }
+
+                    @if (User?.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Справочники</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Warehouses" asp-action="Index">Склады</a></li>
+                                <li><a class="dropdown-item" asp-controller="Items" asp-action="Index">Номенклатура</a></li>
+                            </ul>
+                        </li>
+                    }
+
+                    @if (User?.Identity?.IsAuthenticated == true && (User.IsInRole("Admin") || User.IsInRole("Manager")))
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Отчеты</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Reports" asp-action="StockBalances">Остатки</a></li>
+                                <li><a class="dropdown-item" asp-controller="Reports" asp-action="Movements">Движение</a></li>
+                            </ul>
+                        </li>
+                    }
+                    @if (User?.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="AdminUsers" asp-action="Index">Администрирование</a>
+                        </li>
+                    }
+                </ul>
+
+                <ul class="navbar-nav ms-auto">
+                    @if (User?.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                @User.Identity!.Name
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" asp-controller="Account" asp-action="Profile">Профиль</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form class="px-3" method="post" asp-controller="Account" asp-action="Logout">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-outline-danger w-100">Выйти</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item"><a class="nav-link" href="/Account/Login">Вход</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Account/Register">Регистрация</a></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main role="main" class="app-main">
+    @RenderBody()
+</main>
+
+<footer class="app-footer border-top">
+    <div class="container-xxl py-3 text-secondary small">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>&copy; 2026 - StorageIS</div>
+            <div><a class="link-secondary" asp-page="/Privacy">Privacy</a></div>
+        </div>
+    </div>
+</footer>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

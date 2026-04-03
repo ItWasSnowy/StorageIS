@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Отчеты";
+}
+
+<div class="container-xxl py-4">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4 p-md-5">
+            <h1 class="h4 mb-2">Отчеты</h1>
+            <p class="text-secondary">Выберите отчет:</p>
+
+            <div class="list-group">
+                <a class="list-group-item list-group-item-action" asp-action="StockBalances">Остатки на складах</a>
+                <a class="list-group-item list-group-item-action" asp-action="Movements">Движение за период</a>
+            </div>
+        </div>
+    </div>
+</div>

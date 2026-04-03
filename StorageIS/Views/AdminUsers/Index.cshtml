@@ -1,0 +1,40 @@
+@model StorageIS.ViewModels.AdminUsers.AdminUsersIndexViewModel
+
+@{
+    ViewData["Title"] = "Пользователи";
+}
+
+<div class="container-xxl py-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div>
+            <h1 class="h4 mb-1">Пользователи и роли</h1>
+            <div class="text-secondary">Управление ролями пользователей</div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Email</th>
+                        <th>Роли</th>
+                        <th class="text-end" style="width: 160px;">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var u in Model.Users)
+                {
+                    <tr>
+                        <td class="fw-semibold">@u.Email</td>
+                        <td>@(string.IsNullOrWhiteSpace(u.Roles) ? "—" : u.Roles)</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-primary" asp-controller="AdminUsers" asp-action="EditRoles" asp-route-id="@u.Id">Роли</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

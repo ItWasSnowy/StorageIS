@@ -1,0 +1,43 @@
+@model StorageIS.ViewModels.AdminUsers.AdminUserEditRolesViewModel
+
+@{
+    ViewData["Title"] = "Роли пользователя";
+}
+
+<div class="container-xxl py-4">
+    <div class="mb-3">
+        <h1 class="h4 mb-1">Роли пользователя</h1>
+        <div class="text-secondary">@Model.Email</div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <form method="post" asp-controller="AdminUsers" asp-action="EditRoles">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="UserId" />
+
+                <div class="mb-3">
+                    <div class="text-secondary mb-2">Выберите роли:</div>
+
+                    <div class="row g-2">
+                        @for (var i = 0; i < Model.Roles.Length; i++)
+                        {
+                            <div class="col-12 col-md-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" asp-for="Roles[i].Assigned" />
+                                    <input type="hidden" asp-for="Roles[i].Role" />
+                                    <label class="form-check-label">@Model.Roles[i].Role</label>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                    <a class="btn btn-outline-secondary" asp-controller="AdminUsers" asp-action="Index">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

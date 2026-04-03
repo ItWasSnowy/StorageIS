@@ -1,0 +1,83 @@
+@model StorageIS.ViewModels.Reports.MovementsViewModel
+@{
+    ViewData["Title"] = "Движение за период";
+}
+
+<div class="container-xxl py-4">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4 p-md-5">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <h1 class="h4 mb-0">Движение за период</h1>
+                <a class="btn btn-outline-secondary" asp-action="Index">Назад</a>
+            </div>
+
+            <form class="row g-3 align-items-end" method="get" asp-action="Movements">
+                <div class="col-12 col-md-4 col-lg-3">
+                    <label class="form-label" asp-for="Filter.From"></label>
+                    <input class="form-control" asp-for="Filter.From" name="from" />
+                </div>
+                <div class="col-12 col-md-4 col-lg-3">
+                    <label class="form-label" asp-for="Filter.To"></label>
+                    <input class="form-control" asp-for="Filter.To" name="to" />
+                </div>
+                <div class="col-12 col-md-4 col-lg-6 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Показать</button>
+                    <a class="btn btn-outline-success"
+                       asp-action="MovementsExcel"
+                       asp-route-from="@Model.Filter.From"
+                       asp-route-to="@Model.Filter.To">Экспорт в Excel</a>
+                </div>
+            </form>
+
+            <hr class="my-4" />
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th style="width: 170px;">Дата</th>
+                            <th style="width: 110px;">Тип</th>
+                            <th>Склад</th>
+                            <th>Товар</th>
+                            <th style="width: 110px;">Ед. изм.</th>
+                            <th class="text-end" style="width: 140px;">Количество</th>
+                            <th>Комментарий</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Rows.Length == 0)
+                        {
+                            <tr>
+                                <td colspan="7" class="text-secondary">Движений нет</td>
+                            </tr>
+                        }
+                        else
+                        {
+                            foreach (var row in Model.Rows)
+                            {
+                                <tr>
+                                    <td class="text-secondary">@row.OccurredAtLocal.ToString("dd.MM.yyyy HH:mm")</td>
+                                    <td>
+                                        @if (row.Type == "Приход")
+                                        {
+                                            <span class="badge text-bg-success">Приход</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge text-bg-danger">Расход</span>
+                                        }
+                                    </td>
+                                    <td class="fw-semibold">@row.Warehouse</td>
+                                    <td>@row.Item</td>
+                                    <td class="text-secondary">@row.Unit</td>
+                                    <td class="text-end fw-semibold">@row.Quantity</td>
+                                    <td class="text-secondary">@row.Comment</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

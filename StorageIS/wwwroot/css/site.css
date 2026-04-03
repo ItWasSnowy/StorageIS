@@ -1,0 +1,56 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.app-body {
+  background: radial-gradient(1200px 800px at 10% 0%, rgba(37, 140, 251, 0.12), transparent 60%),
+    radial-gradient(900px 700px at 100% 20%, rgba(13, 110, 253, 0.10), transparent 55%),
+    #f7f8fb;
+  min-height: 100vh;
+}
+
+.app-navbar {
+  background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 60%, #0a58ca 100%);
+}
+
+.app-main {
+  min-height: calc(100vh - 56px - 56px);
+}
+
+.app-footer {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(8px);
+}
+
+.app-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0d6efd;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.12);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}

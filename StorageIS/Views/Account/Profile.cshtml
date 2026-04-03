@@ -1,0 +1,47 @@
+@model StorageIS.ViewModels.Account.ProfileViewModel
+@{
+    ViewData["Title"] = "Профиль";
+}
+
+<div class="container-xxl py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="app-mark">SI</div>
+                        <div>
+                            <div class="h4 mb-0">Профиль</div>
+                            <div class="text-secondary">Настройки учетной записи</div>
+                        </div>
+                    </div>
+
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-secondary">Email</dt>
+                        <dd class="col-sm-8">@Model.Email</dd>
+
+                        <dt class="col-sm-4 text-secondary">Роли</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.Roles.Length == 0)
+                            {
+                                <span class="text-secondary">Нет</span>
+                            }
+                            else
+                            {
+                                @string.Join(", ", Model.Roles)
+                            }
+                        </dd>
+                    </dl>
+
+                    <div class="mt-4 d-flex flex-wrap gap-2">
+                        <a class="btn btn-outline-primary" asp-controller="Home" asp-action="Index">На главную</a>
+                        <form method="post" asp-controller="Account" asp-action="Logout">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-outline-danger">Выйти</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

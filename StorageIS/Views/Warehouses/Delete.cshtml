@@ -1,0 +1,39 @@
+@model StorageIS.Domain.Entities.Warehouse
+@{
+    ViewData["Title"] = "Удалить склад";
+}
+
+<div class="container-xxl py-4">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4 p-md-5">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <h1 class="h4 mb-0">Удалить склад</h1>
+                <a class="btn btn-outline-secondary" asp-action="Index">Назад</a>
+            </div>
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="alert alert-warning">
+                Вы действительно хотите удалить склад <strong>@Model.Name</strong>?
+            </div>
+
+            <dl class="row">
+                <dt class="col-sm-3 text-secondary">Название</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3 text-secondary">Описание</dt>
+                <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Description) ? "—" : Model.Description)</dd>
+
+                <dt class="col-sm-3 text-secondary">Активен</dt>
+                <dd class="col-sm-9">@(Model.IsActive ? "Да" : "Нет")</dd>
+            </dl>
+
+            <form method="post" asp-action="DeleteConfirmed">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" class="btn btn-danger">Удалить</button>
+                <a class="btn btn-outline-secondary" asp-action="Index">Отмена</a>
+            </form>
+        </div>
+    </div>
+</div>
